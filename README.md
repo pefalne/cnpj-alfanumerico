@@ -4,7 +4,7 @@
 
 Página para **validar, entender e testar o CNPJ alfanumérico**, que a Receita Federal emite a partir de julho de 2026.
 
-**Abrir:** https://pefalne.github.io/cnpj-alfanumerico/
+**Abrir:** https://cnpj-alfanumerico-tau.vercel.app
 
 - **Validar** com ou sem pontuação. Quando está errado, diz o motivo: dígito que não confere (e qual seria o certo), letra no lugar do dígito verificador, caractere faltando.
 - **Ver a conta** do dígito verificador passo a passo: valor de cada caractere (ASCII − 48), peso, produto, soma e resto.
@@ -17,7 +17,7 @@ Dá para abrir já com um CNPJ no endereço: `?cnpj=12.ABC.345/01DE-35`.
 
 ## Como funciona
 
-HTML, CSS e JavaScript puros, sem dependências e sem build. Tudo roda no navegador e nada é enviado para servidor.
+HTML, CSS e JavaScript puros, sem dependências e sem build. Publicado na Vercel. Tudo roda no navegador e nada é enviado para servidor.
 
 O cálculo fica em [`cnpj.js`](cnpj.js) e tem testes:
 
