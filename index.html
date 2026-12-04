@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CNPJ alfanumérico: valide, entenda a conta e teste seu sistema</title>
+  <meta name="description" content="Desde julho de 2026 o CNPJ pode ter letras. Valide, veja o cálculo do dígito verificador passo a passo, gere CNPJs de teste e confira onde o seu sistema quebra.">
+  <meta property="og:title" content="CNPJ alfanumérico: valide e entenda a conta">
+  <meta property="og:description" content="Validador com a conta passo a passo, gerador de CNPJ de teste e checklist para adaptar o seu sistema.">
+  <meta name="theme-color" content="#0B0F12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0F12'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23FFD60A' text-anchor='middle'%3EA1%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="pular" href="#validar">Pular para o validador</a>
+
+  <header class="topo">
+    <span class="marca">cnpj<b>.alfanumérico</b></span>
+    <a href="https://github.com/pefalne/cnpj-alfanumerico">código</a>
+  </header>
+
+  <main>
+    <section class="abertura">
+      <p class="selo">Receita Federal · a partir de julho de 2026</p>
+      <h1>O CNPJ agora pode ter <em>letras</em>.</h1>
+      <p class="lead">As 12 primeiras posições aceitam A a Z. Os 2 dígitos finais continuam sendo números. Os CNPJs que já existem não mudam, mas o seu sistema vai receber os dois formatos.</p>
+    </section>
+
+    <section id="validar" class="bloco" aria-labelledby="t-validar">
+      <h2 id="t-validar">Validar</h2>
+      <label for="cnpj" class="rotulo">Digite ou cole um CNPJ (com ou sem pontuação)</label>
+      <div class="campo">
+        <input id="cnpj" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="12.ABC.345/01DE-35">
+        <button type="button" id="exemplo" class="botao-sec">Exemplo oficial</button>
+      </div>
+      <div id="resultado" class="resultado" role="status" aria-live="polite"></div>
+
+      <details id="conta" class="conta" hidden>
+        <summary>Ver a conta passo a passo</summary>
+        <p>Cada caractere vale o seu código ASCII menos 48. Números ficam iguais (<code>'7'</code> vale 7); letras começam em 17 (<code>'A'</code> = 65 − 48). Depois é o módulo 11 de sempre: multiplica pelos pesos, soma, divide por 11. Se o resto for 0 ou 1, o dígito é 0; senão é 11 − resto.</p>
+        <div id="tabelas" class="tabelas"></div>
+      </details>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-gerar">
+      <h2 id="t-gerar">Gerar CNPJ de teste</h2>
+      <p>Para testar formulário, banco de dados e integração. São números inventados, com dígitos certos, que não pertencem a nenhuma empresa.</p>
+      <div class="gerador">
+        <output id="gerado" class="gerado">—</output>
+        <button type="button" id="gerar" class="botao">Gerar outro</button>
+        <button type="button" id="copiar" class="botao-sec">Copiar</button>
+      </div>
+      <label class="opcao"><input type="checkbox" id="mascara" checked> com pontuação</label>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-quebra">
+      <h2 id="t-quebra">Onde o seu sistema quebra</h2>
+      <p>A conta mudou pouco. O trabalho está no resto do sistema.</p>
+      <ol class="quebras">
+        <li>
+          <h3>Limpeza que apaga as letras</h3>
+          <p>O clássico <code>replace(/\D/g, '')</code> transforma o exemplo oficial em <code>123450135</code>.</p>
+          <pre><code><s>cnpj.replace(/\D/g, '')</s>
+cnpj.toUpperCase().replace(/[^0-9A-Z]/g, '')</code></pre>
+        </li>
+        <li>
+          <h3>Coluna numérica no banco</h3>
+          <p><code>BIGINT</code> e <code>NUMERIC</code> não guardam letra (e já perdiam o zero à esquerda).</p>
+          <pre><code>-- PostgreSQL
+ALTER TABLE empresas
+  ALTER COLUMN cnpj TYPE CHAR(14)
+  USING lpad(cnpj::text, 14, '0');</code></pre>
+        </li>
+        <li>
+          <h3>Máscara e teclado do formulário</h3>
+          <p>Máscara <code>99.999.999/9999-99</code> não deixa digitar letra, e <code>inputmode="numeric"</code> abre no celular um teclado sem letras.</p>
+          <pre><code>&lt;input inputmode="text" autocapitalize="characters"
+       pattern="[0-9A-Za-z./\-]{14,18}"&gt;</code></pre>
+        </li>
+        <li>
+          <h3>Busca que diferencia maiúscula</h3>
+          <p>Uma tela grava <code>12abc…</code>, outra procura <code>12ABC…</code>. Normalize sempre antes de gravar e antes de buscar.</p>
+        </li>
+        <li>
+          <h3>Integrações</h3>
+          <p>Planilhas, arquivos de remessa e ERPs antigos podem converter o campo para número. Teste cada um com um CNPJ alfanumérico gerado aqui.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="bloco codigo" aria-labelledby="t-pacote">
+      <h2 id="t-pacote">No seu código</h2>
+      <p>O cálculo desta página também está no <a href="https://github.com/pefalne/validadores-br">validadores-br</a>, pacote sem dependências para Node.</p>
+      <pre><code>const { validarCnpj, formatarCnpj } = require('@pefalne/validadores-br');
+
+validarCnpj('12.ABC.345/01DE-35');  // true
+validarCnpj('11.222.333/0001-81');  // true (formato antigo)
+formatarCnpj('12abc34501de35');     // '12.ABC.345/01DE-35'</code></pre>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Tudo roda no seu navegador. Nada do que você digita sai daqui.</p>
+    <p>Feito por <a href="https://github.com/pefalne">Pedro Alves (@pefalne)</a> · MIT · Confira sempre na <a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-alfanumerico">página oficial da Receita</a>.</p>
+  </footer>
+</body>
+</html>
