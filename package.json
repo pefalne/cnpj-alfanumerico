@@ -1,0 +1,8 @@
+{
+  "name": "cnpj-alfanumerico",
+  "private": true,
+  "type": "module",
+  "description": "Página para entender, validar e testar o CNPJ alfanumérico (2026)",
+  "scripts": { "test": "node --test" },
+  "license": "MIT"
+}
