@@ -1,0 +1,106 @@
+:root {
+  --fundo: #0B0F12;
+  --painel: #121820;
+  --linha: #222B35;
+  --texto: #E8ECEF;
+  --suave: #9AA5B1;
+  --amarelo: #FFD60A;
+  --verde: #3DDC84;
+  --vermelho: #FF6B6B;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.6 var(--sans); }
+a { color: var(--amarelo); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+code, pre, input, output { font-family: var(--mono); }
+code { font-size: .92em; background: #1A222C; padding: .1em .35em; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--amarelo); outline-offset: 3px; }
+
+.pular { position: absolute; left: -999px; top: 8px; background: var(--amarelo); color: #000; padding: 8px 12px; border-radius: 6px; }
+.pular:focus { left: 8px; }
+
+.topo, main, .rodape { width: min(760px, 100% - 40px); margin-inline: auto; }
+.topo { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-size: 15px; }
+.topo a { color: var(--suave); }
+.marca { font-family: var(--mono); color: var(--suave); }
+.marca b { color: var(--texto); font-weight: 600; }
+
+.abertura { padding: 56px 0 40px; }
+.selo { display: inline-block; margin: 0 0 18px; font: 13px/1 var(--mono); color: var(--amarelo); border: 1px solid #3A3410; background: #1A1700; padding: 7px 10px; border-radius: 999px; }
+h1 { font-size: clamp(36px, 7vw, 58px); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 20px; font-weight: 750; }
+h1 em { font-style: normal; color: var(--amarelo); }
+.lead { font-size: 19px; color: var(--suave); max-width: 40em; margin: 0; }
+
+.bloco { padding: 40px 0; border-top: 1px solid var(--linha); }
+h2 { font-size: 24px; margin: 0 0 14px; letter-spacing: -.01em; }
+h3 { font-size: 17px; margin: 0 0 4px; }
+.bloco > p { color: var(--suave); margin: 0 0 18px; }
+
+.rotulo { display: block; font-size: 15px; color: var(--suave); margin-bottom: 8px; }
+.campo { display: flex; gap: 10px; flex-wrap: wrap; }
+#cnpj { flex: 1 1 320px; min-width: 0; font-size: 26px; letter-spacing: .04em; text-transform: uppercase; color: var(--texto); background: var(--painel); border: 1px solid var(--linha); border-radius: 12px; padding: 14px 16px; }
+#cnpj::placeholder { color: #4A5562; }
+#cnpj:focus { border-color: var(--amarelo); outline: none; box-shadow: 0 0 0 3px #FFD60A33; }
+
+.botao, .botao-sec { font: 600 15px/1 var(--sans); border-radius: 10px; padding: 14px 16px; cursor: pointer; transition: transform .12s ease, background-color .15s ease; }
+.botao { background: var(--amarelo); color: #0B0F12; border: 0; }
+.botao:hover { background: #FFE14D; }
+.botao-sec { background: transparent; color: var(--texto); border: 1px solid var(--linha); }
+.botao-sec:hover { border-color: var(--suave); }
+.botao:active, .botao-sec:active { transform: scale(.97); }
+
+.resultado { min-height: 56px; margin-top: 16px; }
+.resultado .caixa { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--linha); background: var(--painel); }
+.resultado .icone { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 700 15px/1 var(--sans); color: #0B0F12; }
+.resultado .ok .icone { background: var(--verde); }
+.resultado .erro .icone { background: var(--vermelho); }
+.resultado .ok { border-color: #1F4D33; }
+.resultado .erro { border-color: #5A2626; }
+.resultado strong { display: block; }
+.resultado span.detalhe { color: var(--suave); font-size: 15px; }
+.resultado .tag { display: inline-block; margin-left: 6px; font: 12px/1 var(--mono); padding: 4px 6px; border-radius: 5px; background: #1A1700; color: var(--amarelo); vertical-align: 2px; }
+
+.conta { margin-top: 18px; }
+.conta summary { cursor: pointer; color: var(--amarelo); font-weight: 600; }
+.conta p { color: var(--suave); font-size: 15px; }
+.tabelas { display: grid; gap: 22px; }
+.tabela-dv h3 { font-family: var(--mono); font-size: 14px; color: var(--suave); font-weight: 500; }
+.rolagem { overflow-x: auto; border: 1px solid var(--linha); border-radius: 10px; }
+table { border-collapse: collapse; font: 14px/1.2 var(--mono); width: 100%; }
+th, td { padding: 8px 9px; text-align: center; border-right: 1px solid var(--linha); white-space: nowrap; }
+th { text-align: left; color: var(--suave); font-weight: 500; position: sticky; left: 0; background: var(--fundo); }
+tr + tr td, tr + tr th { border-top: 1px solid var(--linha); }
+td.letra { color: var(--amarelo); font-weight: 700; }
+.fim { margin: 8px 0 0; font: 14px/1.6 var(--mono); color: var(--texto); }
+.fim b { color: var(--amarelo); }
+
+.gerador { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
+.gerado { flex: 1 1 300px; font-size: 24px; letter-spacing: .04em; padding: 12px 16px; background: var(--painel); border: 1px dashed #3A4350; border-radius: 12px; }
+.opcao { display: inline-flex; gap: 8px; align-items: center; margin-top: 12px; color: var(--suave); font-size: 15px; cursor: pointer; }
+.opcao input { accent-color: var(--amarelo); width: 18px; height: 18px; }
+
+.quebras { list-style: none; counter-reset: q; padding: 0; margin: 0; display: grid; gap: 26px; }
+.quebras li { counter-increment: q; position: relative; padding-left: 46px; }
+.quebras li::before { content: counter(q, decimal-leading-zero); position: absolute; left: 0; top: 1px; font: 600 14px/1 var(--mono); color: var(--amarelo); }
+.quebras p { color: var(--suave); margin: 0 0 10px; }
+pre { margin: 0; background: var(--painel); border: 1px solid var(--linha); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: 14px; line-height: 1.55; }
+pre code { background: none; padding: 0; }
+pre s { color: var(--vermelho); text-decoration-thickness: 2px; }
+
+.rodape { padding: 40px 0 60px; border-top: 1px solid var(--linha); color: var(--suave); font-size: 14px; }
+.rodape p { margin: 0 0 6px; }
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  #cnpj { font-size: 21px; }
+  .gerado { font-size: 20px; }
+  .quebras li { padding-left: 0; padding-top: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* grid e flex não podem crescer por causa de <pre>/<table> largos */
+.quebras > li, .tabelas > *, .bloco, main { min-width: 0; }
